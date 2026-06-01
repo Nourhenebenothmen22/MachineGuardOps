@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.dvc/tmp/
+data/raw/*
+data/processed/*
+artifacts/models/*
+artifacts/metrics/*
+mlruns/
+*.pyc
+!.gitkeep

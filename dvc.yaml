@@ -1,0 +1,51 @@
+stages:
+  download_data:
+    cmd: python -m src.data.download_data
+    deps:
+      - src/data/download_data.py
+    outs:
+      - data/raw/ai4i2020.csv
+
+  preprocess:
+    cmd: python -m src.data.preprocess
+    deps:
+      - data/raw/ai4i2020.csv
+      - src/data/preprocess.py
+    params:
+      - data.raw_path
+      - data.processed_dir
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_test.csv
+      - src/models/train.py
+    params:
+      - training
+    outs:
+      - artifacts/models/best_model.pkl
+      - artifacts/models/model_metadata.json
+    metrics:
+      - artifacts/metrics/training_metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.models.evaluate
+    deps:
+      - artifacts/models/best_model.pkl
+      - data/processed/X_test.csv
+      - data/processed/y_test.csv
+      - src/models/evaluate.py
+    metrics:
+      - artifacts/metrics/evaluation_metrics.json:
+          cache: false
