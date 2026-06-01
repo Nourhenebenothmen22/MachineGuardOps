@@ -83,10 +83,10 @@ Useful URLs:
 - FastAPI docs: http://localhost:8000/docs
 - API health: http://localhost:8000/health
 - API metrics: http://localhost:8000/metrics
-- MLflow: http://localhost:5000
+- MLflow: http://localhost:5001
 - MinIO console: http://localhost:9001
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000
+- Prometheus: http://localhost:9091
+- Grafana: http://localhost:3001
 
 Grafana login:
 
